@@ -6,6 +6,11 @@ Go code that the tools of capikit share. It is for those who write them, not for
 |---|---|
 | `release` | Finds the releases of a program on GitHub, checks who signed them, downloads, tries and installs them, and puts the last one back |
 | `autoupdate` | How a program that runs as a service updates itself: the request, the health after the restart, the result, and the schedule |
+| `auth` | Keeps passwords, and makes the tokens of sessions and API keys |
+| `vault` | Seals the secrets of a tool in its database, with a key for each workspace under one master key |
+| `netguard` | The way out to addresses that people choose, closed to the server itself and its private network |
+| `docker` | A small client of the Docker Engine API |
+| `wallcron` | Schedules by the clock on the wall, also on a machine that goes to sleep |
 | `signing` | The command that makes the key of the releases and signs with it |
 
 | Command | What it does |
