@@ -1,53 +1,22 @@
 # kit
 
-Go code that the tools of capikit share. It is for those who write them, not for those who use them.
+**This repository is closed.** Each package went to a repository of its own, and nothing new comes in here, corrections included. The versions that exist go on working.
 
-| Package | What it does |
+| It was | It is |
 |---|---|
-| `release` | Finds the releases of a program on GitHub, checks who signed them, downloads, tries and installs them, and puts the last one back |
-| `autoupdate` | How a program that runs as a service updates itself: the request, the health after the restart, the result, and the schedule |
-| `auth` | Keeps passwords, and makes the tokens of sessions and API keys |
-| `vault` | Seals the secrets of a tool in its database, with a key for each workspace under one master key |
-| `netguard` | The way out to addresses that people choose, closed to the server itself and its private network |
-| `docker` | A small client of the Docker Engine API |
-| `wallcron` | Schedules by the clock on the wall, also on a machine that goes to sleep |
-| `signing` | The command that makes the key of the releases and signs with it |
+| `github.com/capikit/kit/release` | [`github.com/capikit/release`](https://github.com/capikit/release) |
+| `github.com/capikit/kit/autoupdate` | [`github.com/capikit/release/autoupdate`](https://github.com/capikit/release) |
+| `github.com/capikit/kit/signing` | [`github.com/capikit/release/signing`](https://github.com/capikit/release) |
+| `github.com/capikit/kit/cmd/pack` | [`github.com/capikit/release/cmd/pack`](https://github.com/capikit/release) |
+| `github.com/capikit/kit/auth` | [`github.com/capikit/auth`](https://github.com/capikit/auth) |
+| `github.com/capikit/kit/vault` | [`github.com/capikit/vault`](https://github.com/capikit/vault) |
+| `github.com/capikit/kit/netguard` | [`github.com/capikit/netguard`](https://github.com/capikit/netguard) |
+| `github.com/capikit/kit/docker` | [`github.com/capikit/containers`](https://github.com/capikit/containers), and the package is named `containers` |
+| `github.com/capikit/kit/wallcron` | [`github.com/capikit/wallcron`](https://github.com/capikit/wallcron) |
+| `github.com/capikit/kit/cmd/covercheck` | [`github.com/capikit/checks/cmd/covercheck`](https://github.com/capikit/checks) |
+| `github.com/capikit/kit/cmd/check-private` | [`github.com/capikit/checks/cmd/check-private`](https://github.com/capikit/checks) |
+| `github.com/capikit/kit/cmd/licenses` | [`github.com/capikit/checks/cmd/licenses`](https://github.com/capikit/checks) |
 
-| Command | What it does |
-|---|---|
-| `cmd/pack` | Compresses the files that a binary carries |
-| `cmd/licenses` | Writes the licences of all that a binary contains |
-| `cmd/covercheck` | Checks how much of a change the tests run |
-| `cmd/check-private` | Looks for personal and server data in what a change adds |
+To change a program: correct the imports, then run `go mod tidy`. What `vault` sealed and the passwords that `auth` kept go on working.
 
-The commands need no installation. In a repository that has kit in its `go.mod`:
-
-```bash
-go run github.com/capikit/kit/cmd/check-private origin/main HEAD
-```
-
-## Use the releases
-
-The program says who it is, once:
-
-```go
-//go:embed release.pub
-var key string
-
-var Program = release.Program{Name: "shop", Repository: "ana/shop", Key: key}
-```
-
-Then it installs a version in the place of the file that runs:
-
-```go
-c := release.Client{Program: Program}
-latest, err := c.Latest(ctx)
-// ...
-err = c.Install(ctx, latest.Version, "/usr/local/bin/shop")
-```
-
-`Install` refuses what the key did not sign for that program and that version. To show or ask something between its steps, call `Check`, `Fetch`, `Try` and `Replace`.
-
-A release of another repository, which `Client.Repository` names, is taken without a signature when `Client.Key` is empty.
-
-[AGENTS.md](AGENTS.md) says what comes in and how it is changed. The licence is [Apache-2.0](LICENSE).
+The licence is [Apache-2.0](LICENSE).

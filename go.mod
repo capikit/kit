@@ -1,3 +1,4 @@
+// Deprecated: each package has a repository of its own. The README says where: https://github.com/capikit/kit
 module github.com/capikit/kit
 
 go 1.27.4
