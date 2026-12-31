@@ -181,6 +181,24 @@ func TestReleasesAreSigned(t *testing.T) {
 	}
 }
 
+// One key signs for more than one program: what is of one is not of another.
+func TestTheNameIsInTheSignature(t *testing.T) {
+	pub, priv := newKey(t)
+	tool, other := Program{Name: "tool", Key: pub}, Program{Name: "other", Key: pub}
+	k, err := tool.PublicKey("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sums := sumsOf("v1.2.0")
+	signature := minisign.SignWithComments(priv, sums, tool.SignedAs("1.2.0"), "x")
+	if err := tool.VerifySums(k, "v1.2.0", sums, signature); err != nil {
+		t.Error(err)
+	}
+	if err := other.VerifySums(k, "v1.2.0", sums, signature); err == nil || !strings.Contains(err.Error(), "another release (tool v1.2.0)") {
+		t.Errorf("the release of one program was good for another: %v", err)
+	}
+}
+
 func second[T any](_ T, err error) error { return err }
 
 // The program's own repository asks for signatures however it is written;
