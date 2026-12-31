@@ -30,7 +30,12 @@ jobs:
           go vet ./...
       - name: go.mod has what is used, and nothing else
         run: go mod tidy -diff
+      # The client of Docker is also tried on the real one of the runner.
+      - name: An image for the tests
+        run: docker pull -q public.ecr.aws/docker/library/alpine:3
       - name: Test
+        env:
+          KIT_TEST_DOCKER_IMAGE: public.ecr.aws/docker/library/alpine:3
         run: go test -coverpkg=./... -coverprofile=cover.out ./...
       - name: Coverage of what changed, and the total
         env:

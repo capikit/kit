@@ -22,6 +22,11 @@ What is the same in every repository of the family is in
   `TestReleasesAreSigned` has all of these. A program that does not say its key is refused.
 - **`autoupdate` runs as root on a folder that the service's user owns.** What it reads there has a
   limit and is a regular file, and what it writes never follows a link.
+- **What `vault` sealed opens for ever.** The name of the program, `-dek` and `-secret` are part of it.
+  `TestSealedBefore` opens a value of an earlier version: do not make that value again.
+- **`auth`, `vault` and `netguard` are for everybody's safety.** Say in the pull request what somebody could
+  try against a change there. `netguard` is asked at the moment of the connection, with the address
+  that was found, never before.
 - **A new library is a cost for all the tools.** Take one only if they have it already.
 - Nothing private in the code, the tests or the messages. No target of the Makefile deletes files.
 
@@ -35,6 +40,7 @@ What is the same in every repository of the family is in
 | run all the checks | `make check` |
 
 The tests of `signing` make and open a real key, which takes 1 GB of memory for some seconds.
+`KIT_TEST_DOCKER_IMAGE`, an image that is already here, also tries `docker` on the Docker of this computer.
 
 ## Try a change in a tool
 
